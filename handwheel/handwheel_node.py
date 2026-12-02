@@ -8,7 +8,7 @@ from evdev import InputDevice, ecodes, categorize
 
 class HandwheelNode(Node):
     def __init__(self):
-        super().__init__('minimal_pulblisher')
+        super().__init__('handwheel_node')
         self.pub = self.create_publisher(Twist,'/cnc/jog_step',10)
         broadcast_period = 0.05 #timer -> 20Hz
         self.timer = self.create_timer(broadcast_period, self.poll)
@@ -38,14 +38,12 @@ def main(args):
     print('Hi from handwheel.')
     rclpy.init(args=args)
 
-    publisher = HandwheelNode()
+    handwheel_node = HandwheelNode()
 
-    rclpy.spin(minimal_publisher)
+    rclpy.spin(handwheel_node)
 
-    # Destroy the node explicitly
-    # (optional - otherwise it will be done automatically
-    # when the garbage collector destroys the node object)
-    minimal_publisher.destroy_node()
+    
+    handwheel_node.destroy_node()
     rclpy.shutdown()
 
 if __name__ == '__main__':
